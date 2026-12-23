@@ -74,7 +74,7 @@ app.post("/process", (req, res) => {
     busy = true;
 
     const quality = req.body.quality === "1080" ? 1080 : 720;
-    const width = Math.round(quality * 9 / 16);
+    const width = Math.floor((quality * 9 / 16) / 2) * 2;
 
     const args = [
       "-i", input,
